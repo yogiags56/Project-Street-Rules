@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local game binaries and copyrighted payloads
+artifacts/original_package/
+original_payload/
+game_payload/
+*.sis
+*.bar
+*.ngdat
+*.exe
+*.dll
+
+# Local analysis outputs
+*.log
+.DS_Store
+Thumbs.db
