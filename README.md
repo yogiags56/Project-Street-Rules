@@ -14,7 +14,7 @@ This repository is the authoritative home for project source code, reverse-engin
 - Focus: reverse engineering the original N-Gage/Symbian game
 - Native engine reconstruction and Android ARM64 port remain deferred.
 
-## Repository policy
+## Current research roadmap\n\nSee [docs/ROADMAP_CURRENT.md](docs/ROADMAP_CURRENT.md) for the active reverse-engineering stages and [docs/MIGRATION_STATUS.md](docs/MIGRATION_STATUS.md) for migration progress.\n\n## Repository policy
 
 1. Commit source and documentation in small, verifiable increments.
 2. Preserve original recovered files separately from reconstructed code.
