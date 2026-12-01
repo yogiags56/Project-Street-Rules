@@ -1,0 +1,14 @@
+{
+  "input_file": "Asphalt.3.Street.Rules.n-gage",
+  "outer_sha256": "68c5ae13ce970bdeed24fcc3bd026576f97aa3124fde28ba91152a7825b34bae",
+  "outer_size_bytes": 12110467,
+  "container_type": "multipart/mixed",
+  "retailer": "Nokia Shop",
+  "packages": [
+    {"part":"Metadata","content_type":"application/sis","size_bytes":46566,"uid":"0x2000AFE3","vendor":"Nokia","names":["Asphalt3"],"files":5},
+    {"part":"Game","content_type":"application/sis","size_bytes":12063185,"uid":"0x2000AFE3","vendor":"Gameloft","names":["Asphalt3"],"files":42}
+  ],
+  "extraction_validation":{"files_extracted":47,"sha1_checks_passed":47,"sha1_checks_failed":0},
+  "game_package_total_uncompressed_bytes":13313482,
+  "original_executable":{"path":"Game/sys/bin/asphalt3.exe","size_bytes":1505312,"sha256":"7c36dc2086912c88d05b8009ce6e9c6e9b110ee9fd2df998bcbd3622578ea27c"}
+}
