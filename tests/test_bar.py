@@ -4,7 +4,7 @@ from asphalt3.bar import parse, safe_relpath
 
 class BarTests(unittest.TestCase):
     def test_minimal_archive(self):
-        name=b'folder/test.bin\\0'; index=name+b'\\x80'+(0).to_bytes(3,'big')
+        name=b'folder/test.bin\0'; index=name+b'\x80'+(0).to_bytes(3,'big')
         payload=b'ABCD'; blob=struct.pack('<II',len(index),len(payload))+index+payload
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'test.bar'; p.write_bytes(blob)
