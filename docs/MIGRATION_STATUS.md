@@ -4,53 +4,49 @@ Last updated: 2026-12-01
 
 ## Canonical repository
 
-This repository is the single source of truth for Asphalt 3: Street Rules — N-Gage 2.0.
+https://github.com/yogiags56/Project-Street-Rules  
+Default branch: `main`
 
-Repository: https://github.com/yogiags56/Project-Street-Rules  
-Default branch: main
+## Completed in GitHub
 
-## Verified repository state
+- [x] Canonical README, repository policy, `.gitignore`, contribution guide and workflow instructions.
+- [x] Core Python modules: BAR parser, BSP header probe, E32 inspector.
+- [x] Stage 4D-3K analyzer and its executable fingerprint test.
+- [x] Stage 4D-3L analyzer and tests.
+- [x] Stage 4D-3M analyzer and tests.
+- [x] Stage 4D-3N analyzer, test, and findings report.
+- [x] Stage 4D-3K, 3L, and 3M findings reports.
+- [x] GitHub Actions workflow for Python unit tests.
+- [x] Explicit policy to keep original game payloads out of the public repository.
 
-- Repository is public and writable by the connected GitHub account.
-- Initial README commit: 5790eed23e463504df8eae294763165f1d714c42.
-- Repository initialization and first source migration commits have been created.
+## Pending migration from rebuild2 archive
 
-## Migration completed in this first batch
+- [ ] Remaining Stage 3B / Stage 4 tools and recovered source scripts.
+- [ ] Historical findings reports and roadmap/recovery audit.
+- [ ] Analysis JSON/CSV datasets and SHA-256/provenance manifests.
+- [ ] Stage 4D-1 and Stage 4D-2 source-independent data.
+- [ ] Review recovered scripts for duplicate or obsolete copies.
+- [ ] Final clean checkout test and CI run.
 
-- [x] Canonical README and source-of-truth policy.
-- [x] `.gitignore` excluding local game binaries, proprietary payloads, Python caches, and local build artifacts.
-- [x] `CONTRIBUTING.md` with evidence/provenance labels and data-handling rules.
-- [x] `docs/WORKFLOW.md` with local test and recovery instructions.
-- [x] Core Python modules: `src/asphalt3/__init__.py`, `bar.py`, `bsp_probe.py`, and `e32_inspect.py`.
-- [x] Core parser tests and Stage 4D-3N test.
-- [x] Stage 4D-3N analyzer: `tools/stages/stage4dn_helper_trace.py`.
-- [x] Stage 4D-3N findings report.
-- [x] Initial GitHub Actions test workflow.
+## Test status
 
-## Still pending migration
+The rebuild2 archive was tested locally with the original executable available:
+- 17 tests passed, 0 failed, 0 skipped.
 
-Workspace archive: `Asphalt3_NGage2_Recovery_Candidate_v1.9.0-dev-rebuild2.zip` (141 entries).
+Source-only run:
+- 6 passed, 11 skipped, 0 failed.
+- Skips are original-executable fingerprint checks; the proprietary binary is not in the public repository.
 
-- [ ] Import remaining stage analyzers, especially Stage 4D-3K, 3L, and 3M.
-- [ ] Import recovered scripts under `tools/recovered/`.
-- [ ] Import full historical findings and roadmap documents.
-- [ ] Import analysis JSON/CSV datasets and provenance manifests after review.
-- [ ] Restore Stage 4D-3K/3L/3M tests after their analyzer modules are imported.
-- [ ] Audit and remove duplicate/redundant recovered copies where appropriate.
-- [ ] Run a clean CI validation and document actual results.
+These results are from the local rebuild2 workspace, not yet a clean checkout of the GitHub repository. CI status must be checked independently.
 
-The original archive contains Python bytecode caches and the original executable/DLL. These are not part of the public source migration.
+## Data and copyright boundary
 
-## Original game data and copyright boundary
+The original SIS packages, executable, factory DLL, BAR/NGDAT archives, and extracted game assets remain local. Do not upload these copyrighted payloads to this public repository without clear distribution rights. Publish source tools, hashes, manifests, and original-independent research documentation instead.
 
-Original payload archive: `Asphalt3_NGage_Original_Payload_Extracted.zip` (52 entries). It contains original SIS-extracted game assets, BAR/NGDAT archives, executable, DLL, and metadata.
+## Recovery limitations
 
-Do not upload commercial game executables, SIS packages, BAR/NGDAT archives, extracted game art, music, or other copyrighted payloads to this public repository without a clear distribution right. Publish hashes, provenance manifests, extraction tooling, and original-independent analysis instead. The original game files remain local research inputs supplied by the user.
+The rebuild2 archive is a cumulative partial recovery, not a complete restoration of former v1.8.0-dev. Original source modules for Stage 4D-2 and Stage 4D-3E through 3J remain missing. Never label reconstructed replacements as recovered original source.
 
-## Known recovery limitations
+## Next batch
 
-The v1.9.0-dev-rebuild2 archive is a cumulative partial recovery, not a complete restoration of the earlier v1.8.0-dev workspace. Historical source modules missing from that archive must remain marked as missing or reconstructed; they must not be represented as recovered originals.
-
-## Next migration target
-
-Import the Stage 4D-3K/3L/3M analyzers and their reports as the next coherent batch, then restore their tests and validate the complete suite with a locally supplied original executable.
+Import recovered Stage 3B / Stage 4 scripts, historical reports, analysis datasets and provenance manifests, then validate from a fresh clone.
