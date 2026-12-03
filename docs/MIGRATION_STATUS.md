@@ -48,3 +48,17 @@ The rebuild2 archive is a cumulative partial recovery, not a complete restoratio
 ## Next batch
 
 Migrate the machine-readable analysis datasets and remaining Stage 3B/Stage 4 reports, then produce a clean migration snapshot and tag it only after all repository files have been verified.
+
+
+## Ghidra preparation — GH-001
+
+- [x] Add Ghidra workflow and local project handling rules.
+- [x] Add a read-only Ghidra program inventory exporter.
+- [x] Audit the supplied original E32 header against its documented hash and size.
+- [x] Correct the recovered relocation parser's BSS size from `0x674` to the header-reported `0x5000`.
+- [x] Parse 6,338 code relocations and 13 data relocations with zero parser errors on the supplied executable.
+- [x] Record the GH-001 evidence report at `docs/findings/GH001_E32_Header_and_Relocation_Audit.md`.
+- [ ] Import the executable into Ghidra and verify the actual memory map, loader behavior, relocation handling, and ARM/Thumb state.
+- [ ] Cross-check Stage 4D-3N target functions inside Ghidra.
+
+The static audit is complete; Ghidra's actual loader/import behavior is not yet validated. The audit does not apply relocations or claim complete E32 loader emulation.
