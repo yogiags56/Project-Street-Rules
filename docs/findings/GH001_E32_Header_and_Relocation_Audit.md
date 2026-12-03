@@ -45,6 +45,16 @@ The E32 header reports BSS size `0x5000`. An earlier recovered relocation parser
 
 The relocation parser and Ghidra workflow documentation have been corrected to use `0x5000`. BSS is zero-initialized memory and is not a file-backed portion of the data segment.
 
+## Additional executable checks (2026-12-04)
+
+The original executable was re-opened from the rebuild2 recovery archive and re-identified by size and SHA-256. The header/import inspector completed successfully and reported 12 DLL reference blocks and 403 raw import references. Its largest import block was `drtaeabi{000a0000}.dll` with 312 references.
+
+Eleven explicit header/layout assertions passed: EPOC marker, code/data/BSS sizes, entry point, code/data virtual bases, code/data file offsets, code-file end matching data-file start, and data file range contained within the executable.
+
+The corrected relocation parser was syntax-compiled and run against this exact executable. It exited successfully with 6,338 code entries and 13 data entries parsed, across 225 blocks total, with zero parser errors. Its code-target classification is 5,704 code, 1 code-end sentinel, 426 data, 207 BSS, and 0 other.
+
+These checks validate the supplied binary and static parser behavior. They do not constitute a Ghidra import test.
+
 ## Relocation parser results
 
 The recovered read-only parser was run against the exact executable identified above, with the BSS constant corrected:
