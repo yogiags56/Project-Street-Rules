@@ -22,6 +22,8 @@ The current static-analysis baseline records:
 | Code | `0x9C` | `0x8000` |
 | Data | `0x160CCC` | `0x400000` |
 
+The original E32 header reports BSS size `0x5000` (not `0x674`, which was an incorrect constant in an earlier recovered relocation script). BSS is zero-initialized memory and does not occupy bytes in the executable's data file range. The corrected parser and audit now use the header value.
+
 For a location already established to belong to the code region:
 
 `VA = 0x8000 + (file_offset - 0x9C)`
@@ -30,7 +32,7 @@ For a location already established to belong to the data region:
 
 `VA = 0x400000 + (file_offset - 0x160CCC)`
 
-These are region-specific translations, not a universal file-offset conversion. Do not map gaps, headers, relocation data, or unknown regions using either formula. Validate segment sizes, permissions, alignment, relocation behavior, and overlap against the E32 header and loader output before creating memory blocks.
+Derived from the verified header: code VA range `[0x8000, 0x168C30)`, data VA range `[0x400000, 0x40A9B8)`, and data+BSS VA end `0x40F9B8`. The entry point `0xEA2A8` lies within the code VA range. These are region-specific translations, not a universal file-offset conversion. Do not map gaps, headers, relocation data, or unknown regions using either formula. Validate segment sizes, permissions, alignment, relocation behavior, and overlap against the E32 header and loader output before creating memory blocks.
 
 ### Import strategy
 
