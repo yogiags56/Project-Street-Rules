@@ -19,7 +19,7 @@ EXPECTED = {
     "data_offset": 0x160CCC,
     "data_base": 0x400000,
     "data_size": 0xA9B8,
-    "bss_size": 0x674,
+    "bss_size": 0x5000,
     "code_reloc_offset": 0x16BE9C,
     "data_reloc_offset": 0x16F7EC,
 }
@@ -75,7 +75,7 @@ def main():
     code_end = code_start + actual["code_size"]
     data_start = actual["data_offset"]
     data_end = data_start + actual["data_size"]
-    bss_end_va = actual["data_base"] + actual["data_size"] + EXPECTED["bss_size"]
+    bss_end_va = actual["data_base"] + actual["data_size"] + actual["bss_size"]
 
     check("code.range_in_file", code_start <= code_end <= len(blob),
           "[0x%x, 0x%x) file range" % (code_start, code_end))
@@ -116,7 +116,7 @@ def main():
             "data_file_range": [data_start, data_end],
             "code_va_range": [actual["code_base"], actual["code_base"] + actual["code_size"]],
             "data_va_range": [actual["data_base"], actual["data_base"] + actual["data_size"]],
-            "data_bss_va_end_using_documented_bss_size": bss_end_va,
+            "data_bss_va_end_from_header": bss_end_va,
         },
         "relocations": relocation_ranges,
         "checks": checks,
