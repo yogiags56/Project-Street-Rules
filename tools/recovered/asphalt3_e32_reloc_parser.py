@@ -5,7 +5,7 @@ path=sys.argv[1] if len(sys.argv)>1 else "asphalt3.exe"
 b=open(path,"rb").read()
 CODE_RELOC,DATA_RELOC=0x16BE9C,0x16F7EC
 CODE_FILE,DATA_FILE=0x9C,0x160CCC
-CODE_SIZE,DATA_SIZE,BSS_SIZE=0x160C30,0xA9B8,0x674
+CODE_SIZE,DATA_SIZE,BSS_SIZE=0x160C30,0xA9B8,0x5000
 CODE_BASE,DATA_BASE=0x8000,0x400000
 def parse(off,filebase,memsize,label):
  payload_size,declared_count=struct.unpack_from("<II",b,off); pos,end=off+8,off+8+payload_size
