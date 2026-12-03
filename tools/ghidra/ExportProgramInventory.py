@@ -62,7 +62,7 @@ for data in data_iterator:
         if value is None:
             continue
         data_type_name = data.getDataType().getName()
-        if "string" not in data_type_name.lower() and not isinstance(value, basestring):
+        if "string" not in data_type_name.lower():
             continue
         writer.writerow([
             "defined_data",
