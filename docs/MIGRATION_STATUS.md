@@ -62,3 +62,16 @@ Migrate the machine-readable analysis datasets and remaining Stage 3B/Stage 4 re
 - [ ] Cross-check Stage 4D-3N target functions inside Ghidra.
 
 The static audit is complete; Ghidra's actual loader/import behavior is not yet validated. The audit does not apply relocations or claim complete E32 loader emulation.
+
+
+## Ghidra preparation — GH-002
+
+- [x] Re-identify the supplied original executable by size and SHA-256.
+- [x] Re-run the corrected E32 relocation parser: 6,338 code and 13 data relocation entries, zero parser errors.
+- [x] Re-run the E32 import inspector: 12 DLL blocks and 403 raw import references.
+- [x] Add `tools/recovered/asphalt3_e32_target_crosswalk.py` to export raw words for the entry point and four Stage 4D-3N research targets.
+- [x] Record the byte-level crosswalk in `docs/findings/GH002_Static_Target_Crosswalk.md`.
+- [ ] Import the executable into Ghidra and verify loader/memory-map configuration.
+- [ ] Confirm ARM/Thumb state, function boundaries, references, and decompilation for the target addresses.
+
+GH-002 remains a pre-Ghidra static preparation milestone. No Ghidra-generated function inventory or semantic confirmation is claimed.
