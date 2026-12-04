@@ -75,3 +75,16 @@ The static audit is complete; Ghidra's actual loader/import behavior is not yet 
 - [ ] Confirm ARM/Thumb state, function boundaries, references, and decompilation for the target addresses.
 
 GH-002 remains a pre-Ghidra static preparation milestone. No Ghidra-generated function inventory or semantic confirmation is claimed.
+
+
+## Ghidra preparation — GH-003
+
+- [x] Reopen the rebuild2 recovery archive and inspect the supplied Stage 4D-3N ARM disassembly and helper trace.
+- [x] Add a read-only ARM BL candidate cross-reference scanner at `tools/recovered/asphalt3_arm_bl_xref_candidates.py`.
+- [x] Record confirmed local call paths and candidate raw-scan references in `docs/findings/GH003_ARM_Callgraph_and_Tree_Helper_Trace.md`.
+- [x] Confirm from supplied disassembly: `0x590F0 -> 0x59500`, `0x59174 -> 0x5967C`, `0x59748 -> 0x59764`, and `0x5951C -> 0xF247C`.
+- [ ] Confirm all raw-scan candidate callsites in Ghidra; linear scanning may include embedded data and literal pools.
+- [ ] Inspect the complete `0x59764` body and establish its true function boundary/return.
+- [ ] Confirm the ARM/Thumb state and Ghidra function/xref database against the exact imported program.
+
+GH-003 currently provides a static candidate callgraph and a partial helper trace. It is not a Ghidra-generated CFG, and tree insertion/balancing/ownership semantics remain unresolved.
