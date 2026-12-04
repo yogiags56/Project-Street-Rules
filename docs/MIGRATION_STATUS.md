@@ -88,3 +88,20 @@ GH-002 remains a pre-Ghidra static preparation milestone. No Ghidra-generated fu
 - [ ] Confirm the ARM/Thumb state and Ghidra function/xref database against the exact imported program.
 
 GH-003 currently provides a static candidate callgraph and a partial helper trace. It is not a Ghidra-generated CFG, and tree insertion/balancing/ownership semantics remain unresolved.
+
+
+## Ghidra preparation — GH-004
+
+- [x] Extract the original executable from the supplied rebuild2 recovery archive and verify its SHA-256 identity.
+- [x] Generate an extended ARM disassembly covering the insertion helper and balancing helpers.
+- [x] Trace the 32-byte node allocation path at `0x59AE4`.
+- [x] Trace parent/child link writes and the state-byte update flow in `0x2334C`.
+- [x] Identify two mirrored pointer-rewiring helpers at `0x234A0` and `0x234F0`.
+- [x] Add `tools/recovered/stage4dn_tree_balance_audit.py` with 29 instruction fingerprints and 17 direct-call checks.
+- [x] Add `tests/test_stage4dn_tree_balance.py`.
+- [x] Record findings in `docs/findings/GH004_Red_Black_Tree_Insertion_and_Rebalance.md`.
+- [ ] Verify the inferred function boundaries, ARM state, and xrefs in an actual Ghidra project.
+- [ ] Inspect deletion repair and full tree lifecycle.
+- [ ] Resolve the four 32-bit fields at node offset `+0x10..+0x1F` against archive metadata and callers.
+
+GH-004 provides high-confidence static evidence of red-black-tree-style insertion fix-up. The color convention and node layout remain structural inferences, not recovered source declarations. No runtime invariants or Ghidra import behavior are claimed.
