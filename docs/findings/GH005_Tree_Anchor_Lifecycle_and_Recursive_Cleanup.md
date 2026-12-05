@@ -51,11 +51,11 @@ The recursive helper takes the anchor/context and a node pointer. Its observed o
 
 1. Read the node's right child from `+0x0C`.
 2. Recursively process that right child.
-3. Read the node's left child from `+0x08`.
-4. Recursively process that left child.
-5. Release the current node through the recovered cleanup wrapper `0xCD1CC`.
+3. Obtain the address of the left-child link through helper `0x23220` (node `+0x08`) and load the left child.
+4. Release the current node through the recovered cleanup wrapper `0xCD1CC`.
+5. Continue iteratively with the saved left child, repeating the right-subtree recursion before releasing each node on the left chain.
 
-This is a post-order recursive cleanup pattern (children before parent). The helper uses the sentinel/header context to terminate recursion. It is a whole-tree cleanup path; it is not evidence of a per-node red-black deletion/fix-up algorithm.
+This is a post-order cleanup pattern: the right subtree is handled recursively, while the left spine is traversed iteratively. The helper uses the sentinel/header context to terminate traversal. It is a whole-tree cleanup path; it is not evidence of a per-node red-black deletion/fix-up algorithm.
 
 ## 4. Related node accessors and sentinel helpers
 
@@ -86,6 +86,19 @@ The fact that related paths use common pointer offsets does not prove identical 
 GH-005 establishes recursive whole-tree cleanup and count reset. It does **not** establish the algorithm for removing one selected node while preserving red-black invariants.
 
 The existing insertion fix-up routine at `0x2334C` is confirmed as a red-black insertion-repair pattern. A deletion-repair routine has not yet been identified from this trace. The next task is to trace callers of the 32-byte node family and determine whether a separate unlink-and-rebalance path exists.
+
+## Static fingerprint validation
+
+New checker: `tools/recovered/stage4dn_tree_lifecycle_audit.py`  
+Test: `tests/test_stage4dn_tree_lifecycle.py`
+
+The checker was run against the exact original executable:
+
+- 24/24 instruction-word fingerprints matched.
+- 7/7 direct ARM BL targets matched.
+- Executable size and SHA-256 matched the project baseline.
+
+The original executable remains local and is supplied to the test with `ASPHALT3_EXE`.
 
 ## Status
 
