@@ -58,8 +58,8 @@ This pattern is strong structural evidence for red-black insertion fix-up. The i
 
 Two helpers perform reciprocal pointer rewiring:
 
-- `0x234A0`: rewires the right child of a node upward (left rotation shape), repairs the transferred subtree's parent pointer, reconnects the old parent/header link, and attaches the old node as the new node's right child.
-- `0x234F0`: the mirrored operation, rewiring the left child upward (right rotation shape), repairing parent links and reconnecting the header/root link.
+- `0x234A0`: promotes the old node's left child (`node[+0x08]`), transfers that child's right subtree into the old node's left link, reconnects the old parent/header link, and attaches the old node as the promoted child's right child. This is a **right rotation**.
+- `0x234F0`: promotes the old node's right child (`node[+0x0C]`), transfers that child's left subtree into the old node's right link, reconnects the old parent/header link, and attaches the old node as the promoted child's left child. This is a **left rotation**.
 
 These helpers contain direct pointer writes to the node offsets identified above. Their rotation direction descriptions refer to the observed pointer topology, not source-level function names.
 
@@ -101,3 +101,10 @@ No AVL or Red-Black claim should be promoted to a source-level class identity. T
 ## Status
 
 GH-004 static insertion/rebalance trace: complete for the observed insertion path. Ghidra confirmation and runtime validation remain pending.
+
+
+## GH-005 cross-check correction
+
+A full independent disassembly of the helper bodies confirms the rotation direction labels above: `0x234A0` is a right rotation and `0x234F0` is a left rotation. Earlier wording in this report had those directions reversed; this correction supersedes it.
+
+The same executable also contains a separate tree-anchor lifecycle in the `0x22840–0x22928` region. Its node allocation size and object layout must not be silently merged with the 32-byte node path documented here. GH-005 documents that separate lifecycle.
