@@ -105,3 +105,20 @@ GH-003 currently provides a static candidate callgraph and a partial helper trac
 - [ ] Resolve the four 32-bit fields at node offset `+0x10..+0x1F` against archive metadata and callers.
 
 GH-004 provides high-confidence static evidence of red-black-tree-style insertion fix-up. The color convention and node layout remain structural inferences, not recovered source declarations. No runtime invariants or Ghidra import behavior are claimed.
+
+
+## Ghidra preparation — GH-005
+
+- [x] Inspect the separate anchor/sentinel lifecycle around `0x22840–0x22928`.
+- [x] Trace the 24-byte sentinel allocation and self-linked child pointers in the `0x22840` constructor path.
+- [x] Identify the separate 36-byte sentinel-like allocation path at `0x22A64`; its complete field semantics remain unresolved.
+- [x] Trace the non-empty clear path through `0x228CC` and recursive cleanup helper `0x22928`.
+- [x] Confirm the recursive helper's right-child recursion, left-chain iteration, and per-node cleanup call.
+- [x] Add `tools/recovered/stage4dn_tree_lifecycle_audit.py` and `tests/test_stage4dn_tree_lifecycle.py`.
+- [x] Validate 24/24 instruction fingerprints and 7/7 direct BL targets against the exact original executable.
+- [x] Correct the rotation direction labels in GH-004: `0x234A0` is right rotation; `0x234F0` is left rotation.
+- [x] Record lifecycle findings in `docs/findings/GH005_Tree_Anchor_Lifecycle_and_Recursive_Cleanup.md`.
+- [ ] Identify any individual-node deletion and red-black deletion-repair path.
+- [ ] Verify all tree family boundaries and Ghidra function/xref data in a real imported project.
+
+GH-005 confirms whole-tree cleanup, not single-node red-black deletion. The 24-byte sentinel, 36-byte sentinel-like object, and 32-byte insertion node remain separate observed allocation paths.
