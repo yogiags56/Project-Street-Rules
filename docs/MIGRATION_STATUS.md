@@ -122,3 +122,16 @@ GH-004 provides high-confidence static evidence of red-black-tree-style insertio
 - [ ] Verify all tree family boundaries and Ghidra function/xref data in a real imported project.
 
 GH-005 confirms whole-tree cleanup, not single-node red-black deletion. The 24-byte sentinel, 36-byte sentinel-like object, and 32-byte insertion node remain separate observed allocation paths.
+
+
+## Ghidra preparation — GH-006
+
+- [x] Re-audit existing GH-004/GH-005 evidence before attempting single-node deletion claims.
+- [x] Confirm current repository contains the prior static audit scripts and reports.
+- [x] Add `tools/ghidra/Export_Asphalt3_GH006.py` to export memory blocks, target bytes, containing functions, disassembly, incoming references, and function inventory from an already-open Ghidra program.
+- [ ] Run the exporter inside Ghidra 11.4.3 (or another recorded version) against a verified import of the exact executable.
+- [ ] Compare exported memory blocks and target bytes with GH-001/GH-002.
+- [ ] Use Ghidra-confirmed xrefs to locate callers and possible single-node unlink/delete paths.
+- [ ] Inspect candidate deletion paths for parent/child rewiring, count decrement, node release, and any red-black deletion fix-up.
+
+**Evidence limitation:** the original executable and rebuild2 archive are not mounted in the current working session, and no Ghidra runtime is available here. Therefore GH-006 has produced a reproducible Ghidra export script, not new binary-derived deletion findings. No claim is made that a single-node deletion routine exists or has been ruled out.
