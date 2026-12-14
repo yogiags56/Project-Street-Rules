@@ -1,6 +1,6 @@
 # Migration Status — Project Street Rules
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Canonical repository
 
@@ -19,6 +19,7 @@ Default branch: `main`
 - [x] Legacy import ordinal and RTTI pointer-scan scripts preserved under `tools/recovered/legacy/`. Their original absolute paths are intentionally retained as historical provenance; they are not portable without path adaptation.
 - [x] SIS container metadata and original-input hash/provenance note.
 - [x] PKG-001 multipart SISX extractor, tests, findings report, and 47-file hash manifest.
+- [x] PKG-002 SIS metadata/signature auditor, helper tests, and findings report.
 - [x] Original-executable test result report.
 - [x] GitHub Actions workflow; latest recorded workflow runs completed successfully.
 
@@ -57,9 +58,22 @@ The rebuild2 archive is a cumulative partial recovery, not a complete restoratio
 
 **Validation:** SIS extraction reproduced locally with 3/3 parser unit tests passing and 47/47 embedded SHA-1 checks passing. SIS package-level CRC and signature/certificate trust remain outside this milestone.
 
+## Package recovery — PKG-002
+
+- [x] Decode both SISInfo records, versions, creation timestamps, install types, flags, language IDs, options, and target-device prerequisites.
+- [x] Audit the 47 SISFileDescription entries and identify the common executable capability mask.
+- [x] Parse the outer Nokia RetailerInfo XML and embedded N-Gage GamePackageMetadata XML.
+- [x] Inventory the three logical GameParts and their content-ID groups; distinguish them from the two physical SIS MIME parts.
+- [x] Verify both embedded SIS controller signatures using their included X.509 public keys.
+- [x] Record certificate fingerprints and distinguish signature validity from certificate trust.
+- [x] Recompute both SIS root CRC-16 fields for each SIS package. Metadata SIS matches both; game SIS has two unresolved mismatches.
+- [x] Add metadata audit tool, focused helper tests, and PKG-002 findings report.
+
+**Integrity caveat:** Game SIS controller/data root CRC values do not match the recomputed CRC-16/CCITT values, despite all 42 per-file SHA-1 values matching and the embedded controller signature verifying against its self-issued certificate. This discrepancy is unresolved; do not infer malicious modification without an independent SIS implementation and provenance evidence.
+
 ## Next batch
 
-Use the recovered original executable and archive payloads to reconnect the established BAR/E32 reverse-engineering stages, then migrate the remaining Stage 3B/Stage 4 findings and datasets. Keep all original game binaries and extracted assets local.
+PKG-003: independently validate the game SIS root CRC calculation and map the three logical GameParts/CID groups to the extracted physical package contents. Then reconnect the verified E32 executable and local BAR/NGDAT payloads to the existing analysis stages. Keep all original game binaries and extracted assets local.
 
 
 ## Ghidra preparation — GH-001
