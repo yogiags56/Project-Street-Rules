@@ -5,7 +5,7 @@ Reverse engineering only. Native engine reconstruction and Android ARM64 port re
 
 | Stage | Status | Evidence / remaining work |
 |---|---|---|
-| 1. Acquisition/package dissection | SIS extraction complete for supplied container | Two SIS packages, 47 files and embedded SHA-1 checks validated; 13 BAR/NGDAT archives plus original E32 executable and NGI factory DLL extracted. |
+| 1. Acquisition/package dissection | Complete for supplied container (PKG-001) | Multipart N-Gage container parsed; 47/47 extracted files match controller SHA-1 values; original E32 executable SHA-256 matches the prior baseline. Extracted payloads remain local. |
 | 2. BAR archive format | Core format parsed | 13 archives, 1,942 entries; 1,700 resources decoded with observed length-prefixed zlib wrapper. Flag semantics remain unknown. |
 | 3A. BAR extraction/decompression | Complete for observed wrapper | Parser and extraction artifacts retained. |
 | 3B. BSP inner format | Active | Family inventory and candidate RGB565 previews exist; header and pixel semantics are not fully proven. |
