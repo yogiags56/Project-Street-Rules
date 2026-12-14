@@ -1,6 +1,6 @@
 # Migration Status — Project Street Rules
 
-Last updated: 2026-12-01
+Last updated: 2026-12-14
 
 ## Canonical repository
 
@@ -18,6 +18,7 @@ Default branch: `main`
 - [x] NGI factory DLL header/compression probe.
 - [x] Legacy import ordinal and RTTI pointer-scan scripts preserved under `tools/recovered/legacy/`. Their original absolute paths are intentionally retained as historical provenance; they are not portable without path adaptation.
 - [x] SIS container metadata and original-input hash/provenance note.
+- [x] PKG-001 multipart SISX extractor, tests, findings report, and 47-file hash manifest.
 - [x] Original-executable test result report.
 - [x] GitHub Actions workflow; latest recorded workflow runs completed successfully.
 
@@ -45,9 +46,20 @@ The original SIS packages, executable, factory DLL, BAR/NGDAT archives, and extr
 
 The rebuild2 archive is a cumulative partial recovery, not a complete restoration of former v1.8.0-dev. Original source modules for Stage 4D-2 and Stage 4D-3E through 3J remain missing. Never label reconstructed replacements as recovered original source.
 
+## Package recovery — PKG-001
+
+- [x] Parse the multipart N-Gage MIME container and identify both SIS packages.
+- [x] Extract the Nokia metadata SIS (5 files) and Gameloft game SIS (42 files).
+- [x] Verify all 47 extracted payloads against their controller-embedded SHA-1 digests.
+- [x] Recover `!:\sys\bin\asphalt3.exe` (1,505,312 bytes) and confirm exact SHA-256 match with the established baseline: `7c36dc2086912c88d05b8009ce6e9c6e9b110ee9fd2df998bcbd3622578ea27c`.
+- [x] Recover the 12 BAR archives plus `trackobj.bar.ngdat` and the NGI factory DLL locally; do not publish these copyrighted payloads.
+- [x] Add a portable SISX extractor, focused unit tests, PKG-001 report, and 47-row derived manifest.
+
+**Validation:** SIS extraction reproduced locally with 3/3 parser unit tests passing and 47/47 embedded SHA-1 checks passing. SIS package-level CRC and signature/certificate trust remain outside this milestone.
+
 ## Next batch
 
-Migrate the machine-readable analysis datasets and remaining Stage 3B/Stage 4 reports, then produce a clean migration snapshot and tag it only after all repository files have been verified.
+Use the recovered original executable and archive payloads to reconnect the established BAR/E32 reverse-engineering stages, then migrate the remaining Stage 3B/Stage 4 findings and datasets. Keep all original game binaries and extracted assets local.
 
 
 ## Ghidra preparation — GH-001
