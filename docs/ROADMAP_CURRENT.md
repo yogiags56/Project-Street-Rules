@@ -5,7 +5,7 @@ Reverse engineering only. Native engine reconstruction and Android ARM64 port re
 
 | Stage | Status | Evidence / remaining work |
 |---|---|---|
-| 1. Acquisition/package dissection | PKG-001 complete; PKG-002 metadata audit committed | 47/47 file SHA-1 checks pass; executable SHA-256 matches prior baseline. Both SIS controllers have valid embedded signatures, but game SIS root CRCs mismatch and its self-issued signer certificate remains an untrusted provenance warning. |
+| 1. Acquisition/package dissection | PKG-001/002/003 complete; SIS content map and archive hash manifest committed | 47/47 file SHA-1 checks pass; executable SHA-256 matches prior baseline. Three logical GameParts contain 150 unique CIDs; 13 archive payloads are fingerprinted. Game SIS root CRC mismatch and self-issued signer certificate remain unresolved provenance issues. |
 | 2. BAR archive format | Core format parsed | 13 archives, 1,942 entries; 1,700 resources decoded with observed length-prefixed zlib wrapper. Flag semantics remain unknown. |
 | 3A. BAR extraction/decompression | Complete for observed wrapper | Parser and extraction artifacts retained. |
 | 3B. BSP inner format | Active | Family inventory and candidate RGB565 previews exist; header and pixel semantics are not fully proven. |
