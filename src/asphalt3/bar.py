@@ -41,6 +41,23 @@ def parse(path):
         raise ValueError("Resource offset exceeds data section")
     return data, data_start, data_size, entries
 
+def decode_zlib_wrapper(raw):
+    """Decode the observed [u32be uncompressed size][zlib 78 9c] wrapper.
+
+    Return None when the entry is not this wrapper, is corrupt, or its decoded
+    size disagrees with the prefix. This intentionally does not guess other
+    compression formats.
+    """
+    if len(raw) < 6 or raw[4:6] != b"\x78\x9c":
+        return None
+    expected = int.from_bytes(raw[:4], "big")
+    try:
+        unpacked = zlib.decompress(raw[4:])
+    except zlib.error:
+        return None
+    return unpacked if len(unpacked) == expected else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("bar_file")
@@ -59,16 +76,12 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "wb") as f:
             f.write(raw)
-        if args.decompress and len(raw) >= 6 and raw[4:6] == b"\\x78\\x9c":
-            try:
-                unpacked = zlib.decompress(raw[4:])
-                expected = int.from_bytes(raw[:4], "big")
-                if len(unpacked) == expected:
-                    with open(out + ".decoded", "wb") as f:
-                        f.write(unpacked)
-                    decoded += 1
-            except zlib.error:
-                pass
+        if args.decompress:
+            unpacked = decode_zlib_wrapper(raw)
+            if unpacked is not None:
+                with open(out + ".decoded", "wb") as f:
+                    f.write(unpacked)
+                decoded += 1
     print(f"Archive: {args.bar_file}")
     print(f"Entries: {len(entries)}")
     print(f"Index bytes: {len(data) and struct.unpack_from('<I', data, 0)[0]}")
